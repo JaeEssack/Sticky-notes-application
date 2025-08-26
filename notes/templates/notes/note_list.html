@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sticky Notes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/skeleton/2.0.4/skeleton.min.css">
+    <style>
+        .note {
+            background-color: #ffc;
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        .note-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Sticky Notes</h1>
+        <p><a class="button" href="{% url 'note_create' %}">Create New Note</a></p>
+        {% for note in notes %}
+            <div class="note">
+                <div class="note-header">
+                    <h4>{{ note.title }}</h4>
+                    <div>
+                        <a class="button" href="{% url 'note_update' note.pk %}">Edit</a>
+                        <a class="button button-danger" href="{% url 'note_delete' note.pk %}">Delete</a>
+                    </div>
+                </div>
+                <p>{{ note.content }}</p>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

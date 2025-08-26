@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sticky Notes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/skeleton/2.0.4/skeleton.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Delete Note</h1>
+        <p>Are you sure you want to delete the note titled "{{ note.title }}"?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="button button-danger">Confirm</button>
+            <a class="button" href="{% url 'note_list' %}">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>
